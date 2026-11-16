@@ -82,8 +82,9 @@ def convert_html(filename):
         for attr in ['href', 'src', 'poster', 'action', 'data-src', 'data-full-src']:
             if tag.has_attr(attr):
                 tag[attr] = page_url(tag[attr])
-        if tag.has_attr('srcset'):
-            tag['srcset'] = re.sub(r'(?<![\w/])(?:\./)?assets/', '/assets/', tag['srcset'])
+        for srcset_attr in ['srcset', 'imagesrcset']:
+            if tag.has_attr(srcset_attr):
+                tag[srcset_attr] = re.sub(r'(?<![\w/])(?:\./)?assets/', '/assets/', tag[srcset_attr])
         if tag.name == 'meta' and tag.has_attr('content') and str(tag['content']).startswith(('https://', 'http://')):
             tag['content'] = page_url(tag['content'])
     for script in soup.find_all('script', type='application/ld+json'):
