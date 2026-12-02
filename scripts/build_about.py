@@ -60,6 +60,7 @@ def create_page():
     business = deepcopy(json.loads(old_schema.string)['@graph'][0])
     person_id = ORIGIN + '/#professor-brandon'
     business['founder'] = {'@id': person_id}
+    business['openingHoursSpecification'] = [spec for spec in business.get('openingHoursSpecification', []) if not str(spec.get('opens', '')).startswith('09:30')]
     graph = [business, {
         '@type': 'WebSite', '@id': ORIGIN + '/#website', 'url': ORIGIN + '/',
         'name': 'Island Jiu-Jitsu Washington', 'publisher': {'@id': business['@id']}, 'inLanguage': 'en-US'
@@ -74,7 +75,7 @@ def create_page():
         'description': DESCRIPTION, 'isPartOf': {'@id': ORIGIN + '/#website'},
         'mainEntity': {'@id': person_id}, 'about': [{'@id': person_id}, {'@id': business['@id']}],
         'breadcrumb': {'@id': URL + '#breadcrumb'}, 'inLanguage': 'en-US',
-        'image': [ORIGIN + '/' + variants[2]['path'] for variants in PHOTOS.values()]
+        'image': [ORIGIN + '/' + variants[2]['path'] for key, variants in PHOTOS.items() if key != 'coach-micah-island-jiu-jitsu']
     }, {
         '@type': 'BreadcrumbList', '@id': URL + '#breadcrumb',
         'itemListElement': [
@@ -94,8 +95,8 @@ def create_page():
 <section class="section soft"><div class="wrap"><div class="about-story-heading"><div class="eyebrow">The path to the mats</div><h2>A JOURNEY BUILT<br/>ON FUNDAMENTALS.</h2></div><div class="about-journey">{journey}</div><div class="about-lineage">{image('island-jiu-jitsu-lineage-leadership', 'Island Jiu-Jitsu black belts together at the Hawaii academy', 'Lineage and leadership. Island Jiu-Jitsu black belts together in Hawaii.', sizes='(max-width:760px) 88vw, 1000px')}</div></div></section>
 <section class="section"><div class="wrap"><div class="about-story-layout"><div class="about-story-copy"><div class="eyebrow">From Hawaii to the Pacific Northwest</div><h2>{escape(COPY['washington']['heading']).upper()}</h2>{paragraphs(COPY['washington']['paragraphs'])}<aside class="about-family"><h3>{escape(COPY['family']['heading'])}</h3>{paragraphs(COPY['family']['paragraphs'])}</aside></div>{image('island-jiu-jitsu-arlington-community', 'Young students and adults from the Island Jiu-Jitsu Washington community together on the mats', 'Building Arlington community through Jiu-Jitsu. Students and adults together at the academy.')}</div></div></section>
 <section class="section about-values"><div class="wrap"><div class="about-story-heading"><div class="eyebrow">What we bring to every class</div><h2>TECHNIQUE.<br/>DISCIPLINE. COMMUNITY.</h2><p>The principles behind Professor Brandon’s instruction and the academy we are building together.</p></div><div class="about-value-grid">{values}</div><p class="about-more">See these principles in practice in <a href="gallery.html">our academy gallery</a> or explore <a href="programs.html">our training programs</a>.</p></div></section>
-<section class="section soft"><div class="wrap about-micah-grid">{image('coach-micah-island-jiu-jitsu', 'Coach Micah pictured in a black gi at the academy', 'Coach Micah · Instructor', sizes='(max-width:760px) 88vw, 340px')}<div class="about-story-copy"><div class="eyebrow">Part of the coaching team</div><h2>MEET COACH MICAH.</h2><p>Micah began Brazilian Jiu-Jitsu in 2018 at Vital Jiu-Jitsu in Fife, Washington, under black belts Kyle Mitchell and Nick Ryan. Career and family brought him to Arlington, where he trained locally before finding his home at Island Jiu-Jitsu under Professor Brandon.</p><p>His approach emphasizes purposeful training, awareness of individual limitations, and applying technique with appropriate intensity. Outside the academy, Micah is an ICU nurse, a musician, a husband, and a father of two boys.</p><a class="button dark" href="schedule.html">Explore the class schedule →</a></div></div></section>
-<section class="banner"><div class="wrap"><h2>FIND YOUR REASON TO TRAIN.</h2><p>{escape(COPY['closing'])} Ask about our 3 months for $300 offer.</p><div class="buttons" style="justify-content:center"><a class="button" href="contact.html#offer-form">Ask about this offer →</a><a class="button outline" href="programs.html">Find your program</a></div></div></section>
+
+<section class="banner"><div class="wrap"><h2>FIND YOUR REASON TO TRAIN.</h2><p>{escape(COPY['closing'])} Ask about our 3 months for $300 adult-program offer. Adult program only.</p><div class="buttons" style="justify-content:center"><a class="button" href="contact.html#offer-form">Ask about this offer →</a><a class="button outline" href="programs.html">Find your program</a></div></div></section>
 </main>'''
     return '<!DOCTYPE html>\n<html lang="en">' + str(head) + '<body class="about-page"><a class="skip-link" href="#main-content">Skip to content</a>' + header + content + footer + '<script>' + navigation_script + '</script></body></html>\n'
 
@@ -179,4 +180,4 @@ if __name__ == '__main__':
     integrate_navigation()
     punctuation()
     sitemap()
-    print('About page built: verified biography, all four original-source photos, shared navigation/footer and sitemap.')
+    print('About page built: verified biography, three original-source photos, shared navigation/footer and sitemap.')

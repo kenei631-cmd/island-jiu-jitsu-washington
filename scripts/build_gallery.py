@@ -172,7 +172,7 @@ def build():
             '<noscript><p>Both collections are shown below. Select a photograph to open the full image.</p></noscript>'
             + ''.join(sections) + '</div></section>'
             '<section class="banner"><div class="wrap"><h2>FIND YOUR REASON TO TRAIN.</h2>'
-            '<p>Ask about the 3 months for $300 membership offer, or explore the current classes before your first visit.</p>'
+            '<p>Ask about the 3 months for $300 offer for our adult program only, or explore the current classes before your first visit.</p>'
             '<div class="buttons" style="justify-content:center"><a class="button" href="contact.html#offer-form">Ask about this offer →</a>'
             '<a class="button outline" href="schedule.html">See class times</a></div></div></section></main>')
     viewer = ('<dialog class="gallery-viewer" id="gallery-viewer" aria-labelledby="gallery-viewer-title">'
