@@ -18,14 +18,14 @@ Netlify project ID: `7715e103-044b-4953-b640-aafbccd10f02`.
 
 The current Netlify primary domain is <https://www.islandjiujitsuwa.com/>. `netlify.toml` installs `requirements.txt` and runs `python3 scripts/build_netlify.py` with publish directory `netlify-dist`. Source HTML remains flat for GitHub Pages; Netlify generates `route/index.html` pages with trailing-slash canonical URLs, root-absolute resources and explicit legacy 301 rules. Production marketing pages are indexable. Only non-production builds use the global `X-Robots-Tag: noindex, nofollow` gate; the public asset library, confirmation and error content retain their individual exclusions. Offer-form confirmations point to `/thank-you/` on the primary host. No DNS or Netlify domain setting is changed by this build.
 
-The initial Netlify deployment uses the Netlify connector. Automatic GitHub-to-Netlify deployment is not yet configured: the connector's exposed project operations do not provide repository linking. When linking the existing repository in Netlify, use `kenei631-cmd/island-jiu-jitsu-washington`, production branch `main`, and the committed build settings. Do not create or clone a second GitHub repository.
+Automatic GitHub-to-Netlify production deployment is enabled for `kenei631-cmd/island-jiu-jitsu-washington`, production branch `main`. Use the repository root as the base directory and the committed `netlify.toml`: build command `python3 -m pip install -r requirements.txt && python3 scripts/build_netlify.py`, publish directory `netlify-dist`. On December 17, 2026, documentation-only push `cf2a7f9` automatically produced production deployment `6b246b0d3e353748d4f3d438`, which was ready and published without a manual upload. Successful production builds of `main` publish to the primary domain. Do not create a second repository or Netlify project.
 
 Netlify local state (`.netlify/`) and build output (`netlify-dist/`) are ignored by Git.
 
 ## Pages
 
 - `index.html`: homepage
-- `about.html`: Professor Brandon’s history, family, academy principles, Coach Micah and four original-source academy photos
+- `about.html`: Professor Brandon’s history, family, academy principles and three original-source academy photos
 - `programs.html`: adult, kids, and women-only programs
 - `schedule.html`: current class schedule and membership pricing
 - `contact.html`: address, maps, registration, and offer inquiry form
@@ -87,9 +87,9 @@ Image-display choices follow [web.dev responsive-image guidance](https://web.dev
 
 ## About page
 
-`python3 scripts/build_about.py` renders the page using `docs/about-content.json` and `docs/about-photo-variants.json`. Biography sources are recorded in `docs/brandon-about-sources.md`. The four original photographs from the academy’s existing About page have three metadata-free WebP variants each in `assets/images/`; original proportions are preserved, with no AI editing or cropping. `assets/about.css` contains the page-specific layout. The generator also keeps the About navigation/footer links and sitemap entry synchronized.
+`python3 scripts/build_about.py` renders the page using `docs/about-content.json` and `docs/about-photo-variants.json`. Biography sources are recorded in `docs/brandon-about-sources.md`. The page presents three original academy photographs with metadata-free WebP variants in `assets/images/`; original proportions are preserved, with no AI editing or cropping. Retired portrait asset URLs remain available but are excluded from the current page and page metadata. `assets/about.css` contains the page-specific layout. The generator also keeps the About navigation/footer links and sitemap entry synchronized.
 
-The Netlify site is being updated through the existing API connection. Source synchronization is separate from publishing: ensure the latest source is pushed before enabling repository-triggered Netlify builds. Review the historical GitHub Pages mirror's indexing policy when consolidating hosting. No domain or DNS change has been made by these source updates.
+The existing Netlify site now builds and publishes automatically from this repository's `main` branch. The Netlify API connection remains available for debugging and deployment verification; routine website updates should use GitHub pushes rather than manual site uploads. Review the historical GitHub Pages mirror's indexing policy when consolidating hosting. No domain or DNS change has been made by these source updates.
 
 ## Legacy 301 redirects
 
